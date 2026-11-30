@@ -10,8 +10,8 @@
 
 | 이름 | GitHub | 담당 |
 |---|---|---|
+| 김동형 | [@dongbro-png](https://github.com/dongbro-png) | Frontend — 콘솔 UI, 입력 처리, 화면 출력, 데이터 전달 객체(DTO)·예외 |
 | 박찬영 | [@newsa12](https://github.com/newsa12) | Backend — 차량·주차장 클래스, 입출차·요금 로직 |
-| `(이름)` | [@`(GitHub ID)`](https://github.com/) | Frontend — 콘솔 UI, 입력 처리, 화면 출력, 데이터 전달 객체(DTO)·예외 |
 
 ---
 
