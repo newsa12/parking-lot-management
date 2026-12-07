@@ -12,6 +12,13 @@ public class Car extends Vehicle
         occupied = numberOfPeople;
     }
 
+    // [추가] 차량번호를 지정해 만드는 생성자 (주차장 입차용)
+    public Car(String plateNumber)
+    {
+        super(plateNumber);
+        occupied = 0;
+    }
+
     public void putPeople(int numberOfPeople)
     {
         setOccupied(numberOfPeople);
@@ -21,6 +28,13 @@ public class Car extends Vehicle
     {
         super.goForward(speed);
         System.out.println("With " + getOccupied() + " people inside");
+    }
+
+    // [추가] 승용차 차종. 요금 계수는 Vehicle의 기본값 1.0을 그대로 쓴다.
+    @Override
+    public VehicleType getType()
+    {
+        return VehicleType.CAR;
     }
 
     public int getOccupied()
