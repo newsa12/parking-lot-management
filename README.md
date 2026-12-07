@@ -10,8 +10,8 @@
 
 | 이름 | GitHub | 담당 |
 |---|---|---|
-| 김동형 | [@dongbro-png](https://github.com/dongbro-png) | Frontend — 콘솔 UI, 입력 처리, 화면 출력, 데이터 전달 객체(DTO)·예외 |
 | 박찬영 | [@newsa12](https://github.com/newsa12) | Backend — 차량·주차장 클래스, 입출차·요금 로직 |
+| 김동형 | [@dongbro-png](https://github.com/dongbro-png) | Frontend — 콘솔 UI, 입력 처리, 화면 출력, 데이터 전달 객체(DTO)·예외 |
 
 ---
 
@@ -37,27 +37,112 @@
 
 ## 🛠 Tech Stack
 
-- **Language:** Java (JDK 17+)
-- **IDE:** Eclipse / IntelliJ IDEA
-- **Collaboration:** GitHub (Issues, Pull Request)
+- **Language:** Java (JDK 17+), 표준 라이브러리만 사용
+- **Collaboration:** GitHub
 
 ---
 
 ## 🚀 How to Run
 
-> 구현이 진행되면 실행 방법과 메뉴별 사용 설명을 이 섹션에 추가합니다.
-
 ```bash
-# (예정) 소스 컴파일 및 실행
-cd src
-javac *.java
+git clone https://github.com/newsa12/parking-lot-management.git
+cd parking-lot-management/src
+javac -encoding UTF-8 *.java
 java Main
+```
+
+Eclipse에서는 `src`의 `.java` 파일을 모두 `(default package)`에 넣고 `Main.java`를 **Run As → Java Application**으로 실행합니다.
+
+---
+
+## 📖 사용 설명서
+
+### 메뉴
+
+| 번호 | 메뉴 | 입력 | 결과 |
+|---|---|---|---|
+| 1 | 입차 | 차량번호, 차종(1.승용차 2.트럭), 입차 시각 | 1번 자리부터 첫 번째 빈 자리에 배정 |
+| 2 | 출차·정산 | 차량번호, 출차 시각 | 요금 계산 후 영수증 출력, 자리 비움 |
+| 3 | 차량 조회 | 차량번호 | 자리 번호, 차종, 입차 시각 |
+| 4 | 주차 현황 | — | 10개 자리의 사용 상태 |
+| 5 | 매출 합계 | — | 출차 대수, 총매출 |
+| 0 | 종료 | — | 프로그램 종료 |
+
+### 입력 형식
+
+| 항목 | 형식 | 예시 |
+|---|---|---|
+| 차량번호 | 숫자 2~3자리 + 한글 1자 + 숫자 4자리 | `12가3456`, `123나4567` |
+| 시각 | `yyyy-MM-dd HH:mm` | `2026-12-01 09:00` |
+
+- 실시간으로 동작하지 않으며, 입차·출차 시각은 직접 입력합니다.
+- 형식이 틀리면 다시 입력을 요청합니다.
+
+### 요금 규칙
+
+- **10분당 500원** (10분 미만은 올림)
+- 차종 계수: **승용차 1.0배, 트럭 1.5배**
+- 예: 승용차 1시간 5분 → 7단위 × 500원 = 3,500원 / 트럭 1시간 → 6단위 × 500원 × 1.5 = 4,500원
+
+### 오류 안내
+
+아래 상황에서는 `[오류]` 메시지를 출력하고 메인 메뉴로 돌아갑니다.
+
+- 빈 자리가 없을 때 (만차)
+- 이미 주차 중인 차량번호로 입차할 때
+- 주차하지 않은 차량을 출차·조회할 때
+- 출차 시각이 입차 시각보다 빠를 때
+
+### 실행 예시
+
+```
+===== 주차장 관리 시스템 =====
+1. 입차  2. 출차·정산  3. 차량 조회  4. 주차 현황  5. 매출 합계  0. 종료
+선택: 1
+차량번호: 80바1234
+차종 (1.승용차 2.트럭): 2
+입차 시각 (yyyy-MM-dd HH:mm): 2026-12-01 09:00
+→ 80바1234 (트럭) 1번 자리에 입차했습니다.
+
+선택: 2
+차량번호: 80바1234
+출차 시각 (yyyy-MM-dd HH:mm): 2026-12-01 10:00
+========== 영수증 ==========
+차량번호  : 80바1234 (트럭)
+자리      : 1번
+입차      : 2026-12-01 09:00
+출차      : 2026-12-01 10:00
+주차 시간 : 60분
+요금      : 4,500원
+============================
+
+선택: 5
+출차 대수 : 1대
+총매출    : 4,500원
+```
+
+---
+
+## 🗂 Project Structure
+
+```
+src/
+├── Main.java                 # 프로그램 시작점
+├── ConsoleUI.java            # 메뉴·입력·출력 (Frontend)
+├── ParkingService.java       # Frontend ↔ Backend 인터페이스
+├── ParkingServiceImpl.java   # 주차장 로직 구현 (Backend)
+├── StubParkingService.java   # 개발 초기용 임시 구현
+├── ParkingSpot.java          # 주차 자리 하나
+├── Vehicle.java / Car.java / Truck.java   # 제공 코드 확장
+├── VehicleType.java          # 차종 (CAR, TRUCK)
+├── ParkingTicket.java / Receipt.java / SpotStatus.java   # 읽기 전용 DTO
+└── ParkingException.java     # 오류 전달용 예외
 ```
 
 ---
 
 ## 🤝 Collaboration Rules
 
-- **브랜치:** `main` (제출용) ← `develop` (통합) ← `feature/기능명` (개인 작업)
-- **코드 반영:** 기능 단위 Pull Request → 상대 팀원 리뷰 후 병합
-- **커밋 메시지:** `feat:` 기능 추가 · `fix:` 버그 수정 · `docs:` 문서 · `refactor:` 구조 개선
+- **브랜치:** `main` 브랜치에 기능 단위로 직접 커밋 (작업 전 `git pull`로 최신 상태 유지)
+- **작업 분담:** 각자 담당 파일만 수정해 충돌 방지 (담당은 [작업 명세서 12장](docs/SRS.md) 참고)
+- **커밋 메시지:** `feat:` 기능 추가 · `fix:` 버그 수정 · `docs:` 문서 · `refactor:` 구조 개선 · `chore:` 환경 설정
